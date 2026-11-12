@@ -20,44 +20,6 @@ class NoteService:
         """
         self.storage = storage or Storage()
 
-    def _validate_title(self, title):
-        """Validate and normalize a note title.
-
-        Args:
-            title: Title value to validate.
-
-        Returns:
-            The title with surrounding whitespace removed.
-
-        Raises:
-            ValueError: If the title is missing, is not a string, or exceeds
-                the maximum allowed length.
-        """
-        if not isinstance(title, str) or not title.strip():
-            raise ValueError("Title is required.")
-
-        if len(title) > self.MAX_TITLE_LENGTH:
-            raise ValueError("Title cannot exceed 100 characters.")
-
-        return title.strip()
-
-    def _validate_content(self, content):
-        """Validate a note's content.
-
-        Args:
-            content: Content value to validate.
-
-        Returns:
-            The unchanged content string.
-
-        Raises:
-            ValueError: If content is not a string.
-        """
-        if not isinstance(content, str):
-            raise ValueError("Content must be a string.")
-
-        return content
-
     def create(self, title, content=""):
         """Create and persist a note.
 
@@ -163,3 +125,41 @@ class NoteService:
             return deleted_note
 
         raise ValueError("Note not found.")
+
+    def _validate_title(self, title):
+        """Validate and normalize a note title.
+
+        Args:
+            title: Title value to validate.
+
+        Returns:
+            The title with surrounding whitespace removed.
+
+        Raises:
+            ValueError: If the title is missing, is not a string, or exceeds
+                the maximum allowed length.
+        """
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError("Title is required.")
+
+        if len(title) > self.MAX_TITLE_LENGTH:
+            raise ValueError("Title cannot exceed 100 characters.")
+
+        return title.strip()
+
+    def _validate_content(self, content):
+        """Validate a note's content.
+
+        Args:
+            content: Content value to validate.
+
+        Returns:
+            The unchanged content string.
+
+        Raises:
+            ValueError: If content is not a string.
+        """
+        if not isinstance(content, str):
+            raise ValueError("Content must be a string.")
+
+        return content

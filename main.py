@@ -1,8 +1,11 @@
 
+"""Provide the interactive command-line interface for the notes application."""
+
 from backend.services.note_service import NoteService
 
 
 def display_menu():
+    """Print the available notes application actions."""
     print("\n========== NOTES APP ==========")
     print("1. Create note")
     print("2. Read all notes")
@@ -14,6 +17,7 @@ def display_menu():
 
 
 def main():
+    """Run the interactive notes application until the user exits."""
     note_service = NoteService()
 
     while True:

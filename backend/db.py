@@ -1,14 +1,11 @@
 """Configure the asynchronous SQLAlchemy database connection."""
 
-import os
-
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
+from backend.setting import settings
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql+asyncpg://notes:notes@localhost:5432/notes",
-)
+
+DATABASE_URL = settings.database_url
 
 engine = create_async_engine(DATABASE_URL)
 SessionLocal = async_sessionmaker(

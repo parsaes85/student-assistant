@@ -1,6 +1,8 @@
 
 """Provide the interactive command-line interface for the notes application."""
 
+import asyncio
+
 from backend.services.note_service import NoteService
 
 
@@ -16,7 +18,7 @@ def display_menu():
     print("===============================")
 
 
-def main():
+async def main():
     """Run the interactive notes application until the user exits."""
     note_service = NoteService()
 
@@ -29,29 +31,29 @@ def main():
                 title = input("Title: ")
                 content = input("Content: ")
 
-                note = note_service.create(title, content)
+                note = await note_service.create(title, content)
 
                 print("\nNote created successfully!")
-                print(f"ID: {note['id']}")
+                print(f"ID: {note.id}")
 
             elif choice == "2":
-                notes = note_service.read()
+                notes = await note_service.read()
 
                 if not notes:
                     print("\nNo notes found.")
                     continue
 
                 for note in notes:
-                    print(f"\nID: {note['id']}")
-                    print(f"Title: {note['title']}")
-                    print(f"Content: {note['content']}")
+                    print(f"\nID: {note.id}")
+                    print(f"Title: {note.title}")
+                    print(f"Content: {note.content}")
 
             elif choice == "3":
                 note_id = input("Enter note ID: ")
-                note = note_service.read(note_id)
+                note = await note_service.read(note_id)
 
-                print(f"\nTitle: {note['title']}")
-                print(f"Content: {note['content']}")
+                print(f"\nTitle: {note.title}")
+                print(f"Content: {note.content}")
 
             elif choice == "4":
                 note_id = input("Enter note ID: ")
@@ -60,7 +62,7 @@ def main():
                 title = input("New title: ")
                 content = input("New content: ")
 
-                note = note_service.edit(
+                note = await note_service.edit(
                     note_id,
                     title=title if title else None,
                     content=content if content else None
@@ -71,7 +73,7 @@ def main():
 
             elif choice == "5":
                 note_id = input("Enter note ID: ")
-                note_service.delete(note_id)
+                await note_service.delete(note_id)
 
                 print("\nNote deleted successfully!")
 
@@ -87,4 +89,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())

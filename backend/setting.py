@@ -4,6 +4,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+import yaml
 from dotenv import load_dotenv
 
 
@@ -57,3 +58,31 @@ def _load_settings() -> Settings:
 
 
 settings = _load_settings()
+
+
+def _load_validation_limits() -> tuple[int, int]:
+    """Load and validate note and group limits from the project configuration."""
+    with (PROJECT_ROOT / "config.yaml").open(encoding="utf-8") as config_file:
+        config = yaml.safe_load(config_file)
+
+    if not isinstance(config, dict):
+        raise ValueError("config.yaml must contain a mapping.")
+
+    limits = {}
+    for section, key in (
+        ("notes", "max_title_length"),
+        ("groups", "max_name_length"),
+    ):
+        section_config = config.get(section)
+        if not isinstance(section_config, dict):
+            raise ValueError(f"config.yaml must define '{section}' as a mapping.")
+
+        value = section_config.get(key)
+        if type(value) is not int or value <= 0:
+            raise ValueError(f"config.yaml '{section}.{key}' must be a positive integer.")
+        limits[key] = value
+
+    return limits["max_title_length"], limits["max_name_length"]
+
+
+NOTES_MAX_TITLE_LENGTH, GROUPS_MAX_NAME_LENGTH = _load_validation_limits()

@@ -5,12 +5,11 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from backend.crud.notes_cruds import NotesCRUD
 from backend.db import SessionLocal
 from backend.models import Note
+from backend.setting import NOTES_MAX_TITLE_LENGTH
 
 
 class NoteService:
     """Validate note operations and delegate persistence to ``NotesCRUD``."""
-
-    MAX_TITLE_LENGTH = 100
 
     def __init__(
         self,
@@ -84,8 +83,10 @@ class NoteService:
         if not isinstance(title, str) or not title.strip():
             raise ValueError("Title is required.")
 
-        if len(title) > self.MAX_TITLE_LENGTH:
-            raise ValueError("Title cannot exceed 100 characters.")
+        if len(title) > NOTES_MAX_TITLE_LENGTH:
+            raise ValueError(
+                f"Title cannot exceed {NOTES_MAX_TITLE_LENGTH} characters."
+            )
 
         return title.strip()
 

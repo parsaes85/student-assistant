@@ -1,0 +1,5 @@
+notes:
+  max_title_length: 100
+
+groups:
+  max_name_length: 50

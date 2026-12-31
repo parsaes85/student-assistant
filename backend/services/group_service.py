@@ -6,12 +6,11 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from backend.crud.group_cruds import GroupCRUD
 from backend.db import SessionLocal
 from backend.models import Group
+from backend.setting import GROUPS_MAX_NAME_LENGTH
 
 
 class GroupService:
     """Create, retrieve, update, and delete groups."""
-
-    MAX_NAME_LENGTH = 50
 
     def __init__(
         self,
@@ -126,15 +125,17 @@ class GroupService:
             The name with surrounding whitespace removed.
 
         Raises:
-            ValueError: If the name is missing or exceeds 50 characters.
+            ValueError: If the name is missing or exceeds the configured limit.
         """
         if not isinstance(name, str) or not name.strip():
             raise ValueError("Group name is required.")
 
         name = name.strip()
 
-        if len(name) > self.MAX_NAME_LENGTH:
-            raise ValueError("Group name cannot exceed 50 characters.")
+        if len(name) > GROUPS_MAX_NAME_LENGTH:
+            raise ValueError(
+                f"Group name cannot exceed {GROUPS_MAX_NAME_LENGTH} characters."
+            )
 
         return name
 
